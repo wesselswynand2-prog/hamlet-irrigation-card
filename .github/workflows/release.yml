@@ -1,0 +1,28 @@
+# Creates a GitHub release automatically whenever CARD_VERSION in the card changes,
+# so HACS offers the update to every Home Assistant that has the card installed.
+name: Auto release
+on:
+  push:
+    branches: [main]
+    paths: [hamlet-irrigation-card.js]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: echo "tag=v$(grep -oP 'CARD_VERSION = "\K[^"]+' hamlet-irrigation-card.js)" >> "$GITHUB_OUTPUT"
+      - name: Create release if new
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.v.outputs.tag }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "$TAG already released"
+          else
+            gh release create "$TAG" hamlet-irrigation-card.js --title "$TAG" --notes "$(git log -1 --pretty=%B)"
+          fi
