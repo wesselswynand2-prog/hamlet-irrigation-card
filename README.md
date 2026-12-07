@@ -26,7 +26,7 @@ type: custom:hamlet-irrigation-card
 |---|---|---|
 | `name` | device name in HA | Title shown top right |
 | `controller` | auto | 4-character ID from the entity ids (`irrigation_xxxx_…`); only needed with more than one controller |
-| `zones` | `8` | Show only the first N zones |
+| `zones` | all | Show only the first N zones (default: as many as the controller has) |
 | `zone_names` | zone switch names | List of names, e.g. `[Front lawn, Roses, Veg garden]` |
 | `logo` | built-in Hamlet Elektries logo | Another logo URL, e.g. `/local/client-logo.png`, or `none` to hide |
 | `brand` | – | Text shown instead of a logo when `logo: none` |
