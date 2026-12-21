@@ -2,7 +2,7 @@
 
 Home Assistant dashboard card for the **Hamlet Elektries ESP32 irrigation controller**, made for phones.
 
-- **Animated estate view**: borehole filling the dam, pump house (impeller spins), filter (drips while flushing), main line and field plots with sprinklers that spray when a zone waters. The sky follows the time of day (sun, dusk, stars and moon), and rain clouds show during a rain delay.
+- **Animated estate view**: borehole filling the dam, pump house (impeller spins), filter (drips while flushing), main line and field plots with sprinklers that spray when a zone waters. A sheep and a cow wander along the hill while a pump or the borehole runs. The sky follows the time of day (sun, dusk, stars and moon), and rain clouds show during a rain delay.
 - **Now**: countdown ring for the zone that is watering, the whole run time left, and a big **Stop all** button while anything runs. When idle, it shows the next run.
 - **Tabs** with large touch targets:
   - **Water**: zone tiles (tap to start for the *Manual run time*, tap again to stop), Program A/B, Flush filter, Pump only.
